@@ -54,7 +54,8 @@ import into.
 
 - `DLV - gtm.uniqueEventId` — Data Layer Variable reading GTM's built-in
   `gtm.uniqueEventId` key (a page-local event counter). Exists to feed the
-  variable below.
+  variable below
+  ([`dlv-gtm-unique-event-id/`](variables/dlv-gtm-unique-event-id/)).
 - `cJS - Custom Event ID` — globally unique event ID for Meta Pixel / CAPI
   deduplication, cached per `{{DLV - gtm.uniqueEventId}}` so every reference
   within the same event returns the same ID
