@@ -60,7 +60,7 @@ you import into, so the file works in any account.
 
 - `DLV - gtm.uniqueEventId` — Data Layer Variable reading GTM's built-in
   `gtm.uniqueEventId` key (page-local event counter); feeds the variable
-  below.
+  below ([docs](../dlv-gtm-unique-event-id/)).
 - `cJS - Custom Event ID` — globally unique event ID for Meta Pixel / CAPI
   deduplication, cached per `{{DLV - gtm.uniqueEventId}}`
   ([source](../cjs-custom-event-id/cjs-custom-event-id.js)).
