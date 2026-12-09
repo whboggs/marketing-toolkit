@@ -21,7 +21,7 @@ Platform install guides — `https://www.boggsmtk.com/products/attribution/docs/
 |---|---|---|
 | Webflow | `webflow` | Set field names directly — the tag matches by name |
 | Wix | `wix` | React-controlled forms — match by field title plus a helper script |
-| Squarespace | `squarespace` | Hidden fields named to the Field Name; the Footer companion script (v3+) writes them into the submission on send. Squarespace refuses the whole form if any Hidden value is over 100 characters, so skip First/Last Query, and link ads to the exact `https://www.` address (its redirect strips UTMs) |
+| Squarespace | `squarespace` | Hidden fields named to the Field Name; the Footer companion script (v4+) writes them into the submission on send. Hidden fields hold at most 100 characters, so skip First/Last Query, and link ads to the exact `https://www.` address (its redirect strips UTMs) |
 | Gravity Forms | `gravity-forms` | Drop a token into each field's Default Value |
 | Elementor | `elementor` | Paste the token into a Hidden field's Default Value |
 | Contact Form 7 | `contact-form-7` | Paste the hidden-input block into the form template |
