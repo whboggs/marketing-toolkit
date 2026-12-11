@@ -44,11 +44,11 @@ Only when the request is for concepts, angles, imagery ideas, or a creative brie
 Fetch this file (raw form first, the page form if the raw fetch is refused):
 
 ```
-https://raw.githubusercontent.com/whboggs/marketing-toolkit/main/claude/claude-skills/mtk-ad-concepts.md
+https://raw.githubusercontent.com/whboggs/marketing-toolkit/main/claude/claude-skills/mtk-ad-concepts/SKILL.md
 ```
 
 ```
-https://github.com/whboggs/marketing-toolkit/blob/main/claude/claude-skills/mtk-ad-concepts.md
+https://github.com/whboggs/marketing-toolkit/blob/main/claude/claude-skills/mtk-ad-concepts/SKILL.md
 ```
 
 - Follow the fetched file's intake, analysis and output format for the concepts. It is the current version; do not work from a remembered or locally installed copy when the fetch succeeds.
