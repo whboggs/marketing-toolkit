@@ -1,14 +1,16 @@
-# MTK Marketing Index
+# MTK Marketing Skill Catalog
 
-The routing table for the `mtk-marketing` Claude skill. The skill fetches this file first, matches the request to one entry below, then fetches that entry's file from this repo and follows it.
+The catalog of skill files for the `mtk-marketing` Claude skill. The skill fetches this file, matches the request to one entry below, then fetches that entry's file from this repo and follows it.
 
-Editing this file or any file it points to changes what the skill does for everyone who has it installed, from their next conversation. Nobody has to reinstall anything.
+Only skill files need an entry here. Everything else in the repo (scripts, GTM tags and templates, pixel snippets, form listeners) is found by the skill from the repo's file list, starting at the root, and from each folder's `README.md`. Adding a folder with a README is enough to make it usable.
+
+Editing this file or any file in the repo changes what the skill does for everyone who has it installed, from their next conversation. Nobody has to reinstall anything.
 
 ## Routing notes
 
 - Match on what the request means, not on exact wording. The example requests are samples, not a complete list.
 - **Meta ads, copy or build vs concepts:** writing ad copy and/or building ads in an ad set goes to `meta-ad-creation`. Concepts, angles, imagery ideas or a creative brief go to `meta-ad-concepts`.
-- An entry with `Type: reference` is not a workflow. Load it alongside whichever workflow matches, or on its own when the request only needs the reference.
+- An entry with `Type: reference` is not a workflow. Load it alongside whichever workflow matches, or on its own when no workflow fits. A reference only needs an entry when it must be loaded every time for a kind of request; otherwise the skill finds it from the file list.
 - An entry with `Trigger: explicit` is used only when the user names it or types its command. Never pick it from a loose match.
 
 ## Workflows
@@ -40,7 +42,7 @@ Editing this file or any file it points to changes what the skill does for every
 - **Not for:** general GTM or pixel tracking that does not involve MTK Attribution.
 - **Needs:** web access to boggsmtk.com, which the workflow fetches for the current field list.
 
-## References
+## Always-load references
 
 ### ad-formulas
 
@@ -49,6 +51,10 @@ Editing this file or any file it points to changes what the skill does for every
 - **Use when:** ad, ad set or campaign performance is being evaluated, analyzed, audited or reviewed, on Meta Ads or Google Ads.
 - **Example requests:** "evaluate my ads", "analyze this ad set", "audit my campaigns", "how are my ads performing", "review [client]'s ad performance"
 - **How to use it:** load it before any analysis and treat its definitions as the authority for every derived metric. If a metric the evaluation needs is not in the file, use the standard industry definition and say it is not from the reference.
+
+## Adding a script, tag or other resource
+
+No entry needed. Put it in its own folder with a `README.md` that says what it does and how to use it. Clear folder and file names are what the skill matches on.
 
 ## Adding a workflow
 
