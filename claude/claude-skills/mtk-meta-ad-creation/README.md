@@ -9,7 +9,7 @@ A Claude skill that writes Facebook/Meta ad copy from a client's website and sup
 3. Builds the ads in the ad set you name, staged as drafts.
 4. Reads the ads back to check them, reports what it could not confirm, and publishes only when you approve.
 
-For concept, angle or creative-brief requests it first fetches the MTK ad concepts framework from this repo: [`../mtk-ad-concepts.md`](../mtk-ad-concepts.md). If that fetch fails it says so and offers the standard copy set instead.
+For concept, angle or creative-brief requests it first fetches the MTK ad concepts framework from this repo: [`../mtk-ad-concepts/SKILL.md`](../mtk-ad-concepts/SKILL.md). If that fetch fails it says so and offers the standard copy set instead.
 
 ## Requirements
 
