@@ -307,8 +307,9 @@ The click IDs keep their standard sources for the reason the fetched field
 reference gives: `last_paid.*` for Google and Microsoft so a lead who returns
 direct still carries the ID that earned the credit, and `fbclid` (token `[mtk:fbclid]`) for
 Meta: the newest fbclid the visitor arrived with, kept on every page and in
-later sessions. Never `param:fbclid`, which empties on the next click for the
-same reason as `param:utm_source` above.
+later sessions. Not `param:fbclid`: it is an older spelling that the tag
+has read the same way as `fbclid` since v7.5.3, so new setups use the
+standard one.
 
 ### What remapping does not cover
 
@@ -407,8 +408,9 @@ field map it was set up with; nothing updates it on its own.
    it can take up to 24 hours.
 7. **Check the client's form.** Any hidden field whose default value is a
    token for a source you changed needs the new token too — for example
-   `[mtk:param:fbclid]` → `[mtk:fbclid]`. A field that uses only its HTML Name
-   needs nothing.
+   `[mtk:param:fbclid]` → `[mtk:fbclid]` (the old token still fills the same
+   value since engine v7.5.3, but switch it while you are there). A field that
+   uses only its HTML Name needs nothing.
 8. **Verify** as above.
 
 ## Keeping this skill current
