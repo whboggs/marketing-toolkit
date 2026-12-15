@@ -47,6 +47,14 @@ adding the hidden form fields with exactly the right names.
   then one last-touch story instead of alternating dimension by dimension.
 - **Verification steps** and the most common failure (a name mismatch
   producing a silently empty field).
+- **Updating an existing license** — brings an older license up to the
+  current standard (for example from Claude in Chrome with the dashboard
+  open): use the dashboard's **Update fields** notice first, holding back
+  until any form field it would empty is retitled, then compare each row
+  against the fetched reference — fix standard fields whose Data Source
+  differs, delete rows the reference marks as retired, leave custom and
+  toggled-off rows alone — and report every change as `current → new`
+  before saving. It also updates form tokens for any source it changed.
 
 `mtk_attribution_summary` (the all-fields roll-up) and `mtk_journey_json` (the
 machine-readable journey) are listed in the fetched reference under "Not in the

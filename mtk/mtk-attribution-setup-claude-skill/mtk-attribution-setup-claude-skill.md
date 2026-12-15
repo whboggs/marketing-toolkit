@@ -1,6 +1,6 @@
 ---
 name: mtk-attribution-setup
-description: Sets up MTK Attribution on a client website — installing the tag, building the field map, and adding the hidden form fields that carry attribution data into the CRM. Use this skill whenever the user says "set up MTK Attribution", "install MTK on [client]", "add the attribution fields", "what fields do I add to this form", "add MTK to Webflow / Wix / Squarespace / Gravity Forms / Elementor / Jotform / GoHighLevel / Contact Form 7 / Zoho / Framer", "the attribution fields are coming through empty", "they already use Attributer", "the form already has UTM fields", "can we reuse the fields that are already there", "create the MTK custom fields in GoHighLevel", "store MTK values in GHL from a webhook", or any close variant where MTK Attribution is being installed on or wired into a site or form. Always use this skill for these requests — it fetches the current field list from boggsmtk.com rather than carrying its own copy, because the field names and labels must match exactly and guessing them silently breaks capture.
+description: Sets up MTK Attribution on a client website — installing the tag, building the field map, and adding the hidden form fields that carry attribution data into the CRM. Use this skill whenever the user says "set up MTK Attribution", "install MTK on [client]", "add the attribution fields", "what fields do I add to this form", "add MTK to Webflow / Wix / Squarespace / Gravity Forms / Elementor / Jotform / GoHighLevel / Contact Form 7 / Zoho / Framer", "the attribution fields are coming through empty", "they already use Attributer", "the form already has UTM fields", "can we reuse the fields that are already there", "create the MTK custom fields in GoHighLevel", "store MTK values in GHL from a webhook", "update [client]'s MTK license", "bring this license up to date", "update the field map to the current standard", or any close variant where MTK Attribution is being installed on, wired into, or brought up to date on a site or form. Always use this skill for these requests — it fetches the current field list from boggsmtk.com rather than carrying its own copy, because the field names and labels must match exactly and guessing them silently breaks capture.
 ---
 
 # MTK Attribution — setup
@@ -372,6 +372,44 @@ If you are handing off a CSV or a list to a developer, order it the same way.
 
 Set timezone on the license to the client's GA4 / ad-account timezone, or the
 datetime fields render against the visitor's clock instead.
+
+## Updating an existing license
+
+Use this when asked to bring a client's license up to the current standard —
+for example from Claude in Chrome with the dashboard open. A license keeps the
+field map it was set up with; nothing updates it on its own.
+
+1. **Fetch the field reference** (`/products/attribution/docs/fields.md`,
+   above), including its Notes. It is the standard: HTML Name and Data Source
+   for every field, plus the older spellings and retired rows to clean up.
+2. **Open the license** in the dashboard at `https://app.boggsmtk.com` and
+   read its whole field map (Export CSV is the quickest way to see it all).
+3. **Use the Update fields notice first, if it shows.** Click **Review … changes**
+   changes** and read the list. Any row marked *goes empty until the form
+   field is retitled* needs the hidden field on the client's form renamed to
+   the new name at the same time — tell the user which ones, and do not click
+   **Update fields** until they say the form is handled (or you have changed
+   it yourself). **Update fields** renames retired names, switches outdated
+   data sources it knows are safe, adds missing standard fields, and saves.
+4. **Then compare row by row against the reference** and fix what the button
+   did not:
+   - A standard field (its HTML Name is in the reference) whose Data Source
+     differs from the reference: change it to the reference's value. This
+     includes older spellings the Notes list, and the Google / Microsoft click
+     IDs if they still read `last.*` instead of `last_paid.*`.
+   - A row the Notes list as retired: delete it.
+   - Leave alone: custom rows (names not in the reference), rows toggled off,
+     and anything the user said is deliberately different for this client.
+5. **Tell the user the changes as `current → new`** (field, column, current
+   value → new value) before you save, unless they already told you to go
+   ahead.
+6. **Save.** Saving pushes the new map to the live tag right away; otherwise
+   it can take up to 24 hours.
+7. **Check the client's form.** Any hidden field whose default value is a
+   token for a source you changed needs the new token too — for example
+   `[mtk:param:fbclid]` → `[mtk:fbclid]`. A field that uses only its HTML Name
+   needs nothing.
+8. **Verify** as above.
 
 ## Keeping this skill current
 
