@@ -294,7 +294,7 @@ the swap and the values inside it do not:
 | `landing_page` | `last.landing_page` |
 | `gclid` | `last_paid.gclid` |
 | `gbraid` / `wbraid` / `msclkid` | `last_paid.gbraid` / `last_paid.wbraid` / `last_paid.msclkid` |
-| `fbclid` | `param:fbclid` |
+| `fbclid` | `latest.fbclid` |
 | anything else off the URL, e.g. `utm_id` | `param:utm_id` |
 
 **Do not map a `utm_*` field to `param:utm_source`.** `param:` reads the live
@@ -305,8 +305,10 @@ silently is most of the value of the remap.
 
 The click IDs keep their standard sources for the reason the fetched field
 reference gives: `last_paid.*` for Google and Microsoft so a lead who returns
-direct still carries the ID that earned the credit, and `param:fbclid` for
-Meta.
+direct still carries the ID that earned the credit, and `latest.fbclid` for
+Meta: the newest fbclid the visitor arrived with, kept on every page and in
+later sessions. Never `param:fbclid`, which empties on the next click for the
+same reason as `param:utm_source` above.
 
 ### What remapping does not cover
 
