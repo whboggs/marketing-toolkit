@@ -1,10 +1,13 @@
 /*
   Marketing Toolkit — Meta Test Events — Lead via dataLayer (console)
-  Version: v1.0.0
+  Version: v1.1.0
   Last updated: 2026-12-16
   https://github.com/whboggs/marketing-toolkit
 
-  Paste into the browser DevTools console on the client's site and press Enter.
+  HOW TO USE
+  1. Replace each REPLACEME below with your value (or leave it, and you'll be asked).
+  2. Paste the whole script into the DevTools console on the client's site, press Enter.
+
   Pushes your lead event to the dataLayer with a test_event_code key, so your
   GTM Lead tags fire as if a real form was submitted.
 
@@ -13,9 +16,11 @@
   Fires for real: every tag on this event's trigger (GA4, Google Ads, Meta) fires.
 */
 (() => {
-  // ----- Settings: fill these in, or leave blank to be asked -----
-  const EVENT_NAME = ''; // the event your Lead tag's trigger listens for, e.g. 'form_submit'
-  const TEST_EVENT_CODE = ''; // from Events Manager → Test events, e.g. 'TEST12345'
+  // ======== REPLACE THESE (any value left as REPLACEME is asked for) ========
+  const EVENT_NAME = 'REPLACEME'; // the event your Lead tag's trigger listens for, e.g. 'form_submit'
+  const TEST_EVENT_CODE = 'REPLACEME'; // from Events Manager → Test events, e.g. 'TEST12345'
+
+  // ======== Optional: fine as they are ========
   const TEST_CODE_KEY = 'test_event_code'; // the dataLayer key your tag reads the code from
   const DATALAYER_NAME = 'dataLayer'; // only change this if the GTM install renamed it
   const EXTRA_KEYS = {
@@ -23,9 +28,12 @@
     // form_id: 'contact-form',
   };
 
-  // Ask for anything left blank (Cancel stops the script).
+  // A setting still left as REPLACEME (or empty) counts as not filled in.
+  const isSet = (value) => Boolean(value && value.trim() && !/^REPLACEME/i.test(value.trim()));
+
+  // Ask for anything not filled in (Cancel stops the script).
   const ask = (label, value) => {
-    if (value) return value.trim();
+    if (isSet(value)) return value.trim();
     const answer = prompt(label);
     return answer ? answer.trim() : '';
   };
