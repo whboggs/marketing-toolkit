@@ -97,7 +97,7 @@ const TEST_EVENT_CODE = 'TEST12345'; // was 'REPLACEME'
 | `DATALAYER_NAME` | `dataLayer` | Only if the GTM install renamed it |
 | `EXTRA_KEYS` | `{}` | Any keys your Lead tag or variables read, e.g. `form_id` |
 
-> The MTK Chrome Extension's (MTK Marketing Toolkit) **Tools → Fire dataLayer Event** does the same push with a **Test code** box, and reads back what each GTM container received.
+> The MTK Chrome Extension (MTK Marketing Toolkit) does the same push from **Tools → Fire dataLayer Event**, with a **Test code** box, and reads back what each GTM container received.
 
 ## Important: test events count
 
