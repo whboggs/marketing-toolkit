@@ -1,10 +1,14 @@
 /*
   Marketing Toolkit — Meta Test Events — Lead via Conversions API (console)
-  Version: v1.0.0
+  Version: v1.1.0
   Last updated: 2026-12-16
   https://github.com/whboggs/marketing-toolkit
 
-  Paste into the browser DevTools console on the client's site and press Enter.
+  HOW TO USE
+  1. Replace each REPLACEME below with your value (or leave it, and you'll be asked).
+  2. Paste the whole script into the DevTools console on the client's site, press Enter.
+  3. Paste your access token when asked.
+
   Sends one Lead event straight to Meta's Conversions API with a test code, so
   it appears under Events Manager → Test events. No GTM changes needed.
 
@@ -12,16 +16,23 @@
   Never paste a real token into this file, a ticket, or a chat.
 */
 (async () => {
-  // ----- Settings: fill these in, or leave blank to be asked -----
-  const PIXEL_ID = ''; // the Pixel / dataset ID, e.g. '123456789012345'
-  const TEST_EVENT_CODE = ''; // from Events Manager → Test events, e.g. 'TEST12345'
-  const TEST_EMAIL = ''; // optional: a test address, hashed before sending (better matching)
+  // ======== REPLACE THESE (any value left as REPLACEME is asked for) ========
+  const PIXEL_ID = 'REPLACEME'; // your Pixel / dataset ID, e.g. '123456789012345'
+  const TEST_EVENT_CODE = 'REPLACEME'; // from Events Manager → Test events, e.g. 'TEST12345'
+  // The access token is NOT set here: you're always asked for it, so it never
+  // ends up saved in a copy of this file.
+
+  // ======== Optional: fine as they are ========
+  const TEST_EMAIL = ''; // a test-only address, hashed before sending (better matching)
   const API_VERSION = 'v27.0'; // Graph API version
   const EVENT_SOURCE_URL = location.href; // the page the lead "happened" on
 
-  // Ask for anything left blank (Cancel stops the script).
+  // A setting still left as REPLACEME (or empty) counts as not filled in.
+  const isSet = (value) => Boolean(value && value.trim() && !/^REPLACEME/i.test(value.trim()));
+
+  // Ask for anything not filled in (Cancel stops the script).
   const ask = (label, value) => {
-    if (value) return value.trim();
+    if (isSet(value)) return value.trim();
     const answer = prompt(label);
     if (!answer || !answer.trim()) throw new Error(`Stopped: no ${label.split(' (')[0]}.`);
     return answer.trim();

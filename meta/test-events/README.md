@@ -17,11 +17,26 @@ Two copy-paste console scripts that send a **Lead** event with a Meta **test eve
 
 Leave the Test events tab open: events arrive there live.
 
+## Quick start
+
+Each script has a **REPLACE THESE** block at the top. Swap every `REPLACEME` for your value; everything below it is optional and fine as is. If you leave a `REPLACEME`, the script asks for that value when it runs, so you can paste the script unchanged and answer the prompts.
+
+| Script | Replace | Also asked when it runs |
+|---|---|---|
+| `console-lead-capi.js` | `PIXEL_ID`, `TEST_EVENT_CODE` | The access token, every time. It never goes in the file |
+| `console-lead-datalayer.js` | `EVENT_NAME` (your Lead trigger's event), `TEST_EVENT_CODE` | Nothing else |
+
+```js
+// ======== REPLACE THESE (any value left as REPLACEME is asked for) ========
+const EVENT_NAME = 'form_submit'; // was 'REPLACEME'
+const TEST_EVENT_CODE = 'TEST12345'; // was 'REPLACEME'
+```
+
 ## Script 1 — Conversions API (`console-lead-capi.js`)
 
 ### What it does
 
-1. Asks for the Pixel / dataset ID, the test code and a Conversions API access token (anything not filled in at the top of the script).
+1. Asks for the Conversions API access token, plus the Pixel / dataset ID and test code if they're still `REPLACEME`.
 2. Builds one `Lead` event: `action_source: website`, the current page as `event_source_url`, your browser's user agent, and the `_fbp` / `_fbc` Pixel cookies when present. If `TEST_EMAIL` is set, it also sends that address SHA-256 hashed.
 3. POSTs it to `https://graph.facebook.com/v27.0/<PIXEL_ID>/events` with `test_event_code` next to `data`.
 4. Logs Meta's reply (`events_received`, `fbtrace_id`) or Meta's error message.
@@ -36,15 +51,15 @@ Leave the Test events tab open: events arrive there live.
 
 1. Open the client's site in Chrome and open DevTools → **Console**.
 2. Paste the whole contents of `console-lead-capi.js` and press **Enter**.
-3. Answer the prompts. The token is typed into a prompt, not into the file.
+3. Paste the access token when asked (and any value you left as `REPLACEME`). The token is typed into a prompt, not into the file.
 4. Look for `✅ Sent Lead with test code …`, then check **Test events**. It can take a minute to appear.
 
 ### Settings (top of the script)
 
 | Setting | Default | Notes |
 |---|---|---|
-| `PIXEL_ID` | *(asked)* | Pixel / dataset ID |
-| `TEST_EVENT_CODE` | *(asked)* | e.g. `TEST12345` |
+| `PIXEL_ID` | `REPLACEME` | **Replace:** Pixel / dataset ID. Asked for if left as `REPLACEME` |
+| `TEST_EVENT_CODE` | `REPLACEME` | **Replace:** e.g. `TEST12345`. Asked for if left as `REPLACEME` |
 | `TEST_EMAIL` | empty | Optional. Hashed before sending; improves match quality in the test |
 | `API_VERSION` | `v27.0` | Graph API version |
 | `EVENT_SOURCE_URL` | the current page | Change it when running from a blank tab (see Troubleshooting) |
@@ -53,7 +68,7 @@ Leave the Test events tab open: events arrive there live.
 
 ### What it does
 
-1. Asks for the dataLayer event name your Lead trigger listens for (e.g. `form_submit`, or your form listener's success event) and the test code.
+1. Uses the dataLayer event name your Lead trigger listens for (e.g. `form_submit`, or your form listener's success event) and the test code, asking for either one that's still `REPLACEME`.
 2. Pushes `{ event: '<name>', test_event_code: '<code>', …EXTRA_KEYS }` to `window.dataLayer`.
 3. Tells you whether GTM is listening to that array and, if so, which `gtm.uniqueEventId` GTM gave the push.
 
@@ -66,14 +81,14 @@ Leave the Test events tab open: events arrive there live.
 
 1. Open the client's site (GTM **Preview** helps you see which tags fire) and open DevTools → **Console**.
 2. Paste the contents of `console-lead-datalayer.js` and press **Enter**.
-3. Answer the prompts, then check Tag Assistant and **Test events**.
+3. Answer any prompts (for values left as `REPLACEME`), then check Tag Assistant and **Test events**.
 
 ### Settings (top of the script)
 
 | Setting | Default | Notes |
 |---|---|---|
-| `EVENT_NAME` | *(asked)* | The event your Lead trigger listens for |
-| `TEST_EVENT_CODE` | *(asked)* | e.g. `TEST12345` |
+| `EVENT_NAME` | `REPLACEME` | **Replace:** the event your Lead trigger listens for. Asked for if left as `REPLACEME` |
+| `TEST_EVENT_CODE` | `REPLACEME` | **Replace:** e.g. `TEST12345`. Asked for if left as `REPLACEME` |
 | `TEST_CODE_KEY` | `test_event_code` | The dataLayer key your tag reads the code from |
 | `DATALAYER_NAME` | `dataLayer` | Only if the GTM install renamed it |
 | `EXTRA_KEYS` | `{}` | Any keys your Lead tag or variables read, e.g. `form_id` |
