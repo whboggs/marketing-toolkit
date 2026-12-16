@@ -2,6 +2,10 @@
 
 Two copy-paste console scripts that send a **Lead** event with a Meta **test event code**, so you can check that it shows up under **Events Manager → Test events** without submitting a real form.
 
+> **Which script should I use?**
+> - **Using the toolkit's browser Pixel Lead tags** (`fbq('track', 'Lead', …)` in a Custom HTML tag)? Use **`console-lead-capi.js`**. The Pixel ignores `test_event_code`, so the dataLayer script fires your tags, but the Lead never shows under Test events.
+> - **Only use `console-lead-datalayer.js` if you have a Conversions API tag in GTM** (usually server-side GTM) that you've set up to read `test_event_code`. Nothing reads it by default: send it to the server container as an event parameter, create a variable for it, and put that variable in the tag's **Test Event Code** field.
+
 | Script | Sends the Lead… | Use it to check… |
 |---|---|---|
 | [`console-lead-capi.js`](console-lead-capi.js) | Straight to Meta's **Conversions API**, with `test_event_code` | That the dataset receives server Lead events, with no GTM changes |
