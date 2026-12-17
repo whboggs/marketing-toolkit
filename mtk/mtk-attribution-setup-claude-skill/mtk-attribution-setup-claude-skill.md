@@ -292,8 +292,8 @@ the swap and the values inside it do not:
 | `utm_content` | `last.content` |
 | `referrer` | `last.referrer` |
 | `landing_page` | `last.landing_page` |
-| `gclid` | `last_paid.gclid` |
-| `gbraid` / `wbraid` / `msclkid` | `last_paid.gbraid` / `last_paid.wbraid` / `last_paid.msclkid` |
+| `gclid` | `gclid` |
+| `gbraid` / `wbraid` / `msclkid` | `gbraid` / `wbraid` / `msclkid` |
 | `fbclid` | `fbclid` |
 | anything else off the URL, e.g. `utm_id` | `param:utm_id` |
 
@@ -304,8 +304,9 @@ stored on the visit and survives every page and every return, and fixing that
 silently is most of the value of the remap.
 
 The click IDs keep their standard sources for the reason the fetched field
-reference gives: `last_paid.*` for Google and Microsoft so a lead who returns
-direct still carries the ID that earned the credit, and `fbclid` (token `[mtk:fbclid]`) for
+reference gives: `gclid` / `gbraid` / `wbraid` / `msclkid` for Google and
+Microsoft, the newest ID of each kind, so a lead who returns direct or clicks
+another platform's ad still carries the ID that earned the credit, and `fbclid` (token `[mtk:fbclid]`) for
 Meta: the newest fbclid the visitor arrived with, kept on every page and in
 later sessions. Not `param:fbclid`: it is an older spelling that the tag
 has read the same way as `fbclid` since v7.5.3, so new setups use the
@@ -397,7 +398,8 @@ field map it was set up with; nothing updates it on its own.
    - A standard field (its HTML Name is in the reference) whose Data Source
      differs from the reference: change it to the reference's value. This
      includes older spellings the Notes list, and the Google / Microsoft click
-     IDs if they still read `last.*` instead of `last_paid.*`.
+     IDs if they still read `last.*` or `last_paid.*` instead of `gclid` /
+     `gbraid` / `wbraid` / `msclkid`.
    - A row the Notes list as retired: delete it.
    - Leave alone: custom rows (names not in the reference), rows toggled off,
      and anything the user said is deliberately different for this client.
