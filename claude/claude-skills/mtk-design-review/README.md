@@ -7,8 +7,8 @@ A Claude skill that reviews ad graphics and other marketing designs and writes f
 1. Works out what it is looking at: the medium, where it will run, and which graphics are sizes of the same concept.
 2. Reads every word and takes inventory of the elements, colors and imagery.
 3. Runs a first-glance test: what you see first, what seems to be for sale, and what you are supposed to do.
-4. Runs 13 core checks on any design, plus 6 ad checks on ad graphics.
-5. Writes three to six points in order of impact. Each one says what it sees, why it matters and what to change, with rewritten headlines where the wording is the fix.
+4. Runs 14 core checks on any design, plus 6 ad checks on ad graphics.
+5. Writes three to six points in order of impact. Each one says what it sees, why it matters and what to change. Where the wording is the fix, it writes the new wording and says what it replaces.
 
 The feedback is written to be forwarded to the designer as it stands.
 
@@ -42,7 +42,7 @@ Tell it, or expect it to assume:
 
 | File | Holds |
 |---|---|
-| `SKILL.md` | The workflow, the 13 core checks and the output format |
+| `SKILL.md` | The workflow, the 14 core checks and the output format |
 | `references/ad-graphics.md` | The 6 ad checks, Meta safe zones and the phone-feed text test |
 | `references/examples.md` | Two worked reviews with invented brands, for voice and structure |
 
@@ -52,7 +52,7 @@ Tell it, or expect it to assume:
 
 1. Element count: 3 to 5 per graphic
 2. Spacing and grouping
-3. Contrast and the accent color
+3. Color use: the 60/30/10 balance, contrast and the accent
 4. Hierarchy
 5. Size and color changes inside a headline
 6. The strongest message leads
@@ -63,6 +63,7 @@ Tell it, or expect it to assume:
 11. Readable at real size
 12. Text over imagery
 13. Flaws in the imagery
+14. The image backs up the words
 
 **Ad graphics only**
 
@@ -81,14 +82,16 @@ These are fixed in the files. Edit them if your team works differently.
 
 - **Meta 9:16 safe zone:** top 14%, bottom 35% and 6% on each side kept clear, from Meta's Ads Guide. Last checked December 2026.
 - **Cropping:** key content inside the centered square, and inside the centered 4:5 on a 9:16.
-- **Accent color:** one, pointed at the action.
+- **Color:** judged on the designed parts only, not the photo. About 60% dominant, 30% secondary and 10% accent, estimated by eye and judged by shape, so a 75/20/5 split passes. One accent, pointed at the action.
+- **Image and copy:** the image has to show what the headline talks about, not only the general category.
 - **Spacing:** the gap between groups about twice the gap inside a group.
 - **Text size:** the character test in `references/ad-graphics.md`. More than about 60 characters across the full width of the graphic is small for a phone; more than about 75 is unreadable.
 - **Length:** three to six points and roughly 150 to 350 words, ordered by impact. Checks that pass are not listed unless you ask for a full audit.
 - **Voice:** first person, direct, each change stated as a recommendation with its reason.
+- **Rewrites:** always labeled with the graphic, the element and the action. A quote on its own is never left as feedback.
 - **Notes to you:** anything only you can settle (an assumption, an approval, something it could not check) comes after the feedback under "For you, not the designer", so the part above it is clean to forward.
 
-The spacing ratio and the character thresholds are rules of thumb, not specifications.
+The color split, the spacing ratio and the character thresholds are rules of thumb, not specifications.
 
 ## Known limits
 
