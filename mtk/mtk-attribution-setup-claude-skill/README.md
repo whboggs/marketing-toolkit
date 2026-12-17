@@ -55,6 +55,12 @@ adding the hidden form fields with exactly the right names.
   differs, delete rows the reference marks as retired, leave custom and
   toggled-off rows alone — and report every change as `current → new`
   before saving. It also updates form tokens for any source it changed.
+- **Fixing the tokens on a Default Value form** — for Elementor and Gravity
+  Forms, where a field's `[mtk:…]` token outranks the license's field map:
+  check every token against the fetched reference, swap older spellings and
+  `last.*` / `last_paid.*` click IDs for the reference's token, never touch the
+  field IDs the CRM integration is keyed to, clear the page cache, and confirm
+  with one test submission.
 
 `mtk_attribution_summary` (the all-fields roll-up) and `mtk_journey_json` (the
 machine-readable journey) are listed in the fetched reference under "Not in the
