@@ -1,6 +1,6 @@
 ---
 name: mtk-attribution-setup
-description: Sets up MTK Attribution on a client website — installing the tag, building the field map, and adding the hidden form fields that carry attribution data into the CRM. Use this skill whenever the user says "set up MTK Attribution", "install MTK on [client]", "add the attribution fields", "what fields do I add to this form", "add MTK to Webflow / Wix / Squarespace / Gravity Forms / Elementor / Jotform / GoHighLevel / Contact Form 7 / Zoho / Framer", "the attribution fields are coming through empty", "they already use Attributer", "the form already has UTM fields", "can we reuse the fields that are already there", "create the MTK custom fields in GoHighLevel", "store MTK values in GHL from a webhook", "update [client]'s MTK license", "bring this license up to date", "update the field map to the current standard", or any close variant where MTK Attribution is being installed on, wired into, or brought up to date on a site or form. Always use this skill for these requests — it fetches the current field list from boggsmtk.com rather than carrying its own copy, because the field names and labels must match exactly and guessing them silently breaks capture.
+description: Sets up MTK Attribution on a client website — installing the tag, building the field map, and adding the hidden form fields that carry attribution data into the CRM. Use this skill whenever the user says "set up MTK Attribution", "install MTK on [client]", "add the attribution fields", "what fields do I add to this form", "add MTK to Webflow / Wix / Squarespace / Gravity Forms / Elementor / Jotform / GoHighLevel / Contact Form 7 / Zoho / Framer", "the attribution fields are coming through empty", "they already use Attributer", "the form already has UTM fields", "can we reuse the fields that are already there", "create the MTK custom fields in GoHighLevel", "store MTK values in GHL from a webhook", "update [client]'s MTK license", "bring this license up to date", "update the field map to the current standard", "fix the MTK tokens on this Elementor / Gravity Forms form", or any close variant where MTK Attribution is being installed on, wired into, or brought up to date on a site or form. Always use this skill for these requests — it fetches the current field list from boggsmtk.com rather than carrying its own copy, because the field names and labels must match exactly and guessing them silently breaks capture.
 ---
 
 # MTK Attribution — setup
@@ -412,8 +412,55 @@ field map it was set up with; nothing updates it on its own.
    token for a source you changed needs the new token too — for example
    `[mtk:param:fbclid]` → `[mtk:fbclid]` (the old token still fills the same
    value since engine v7.5.3, but switch it while you are there). A field that
-   uses only its HTML Name needs nothing.
+   uses only its HTML Name needs nothing. On Elementor, Gravity Forms and the
+   other Default Value platforms, check **every** token, not only the ones for
+   sources you changed — see the next section.
 8. **Verify** as above.
+
+### Fixing the tokens on a Default Value form (Elementor, Gravity Forms)
+
+Use this when asked to fix or clean up the MTK fields on an Elementor or
+Gravity Forms form — on its own, or as step 7 above — for example from Claude
+in Chrome with the WordPress editor open.
+
+**On these forms the token decides the value, not the license.** A field whose
+Default Value is `[mtk:…]` is filled from that token's expression, and a token
+outranks the license's field map. So a license that is already up to date
+does not fix a form still carrying old tokens; each token has to be fixed on
+the form itself.
+
+1. **Fetch the field reference** (`/products/attribution/docs/fields.md`)
+   again, including its Notes. It lists each field's token and the older
+   spellings that still resolve.
+2. **Open the form** — Elementor: edit the page, select the Form widget, open
+   **Form Fields**, and for each Hidden field look at **Advanced → Default
+   Value**. Gravity Forms: open the form, and for each field look at
+   **Advanced → Default Value**.
+3. **For each field with an `[mtk:…]` token, compare the expression inside it
+   with the reference:**
+   - It matches a standard field's Data Source exactly: leave it.
+   - It is an older spelling the Notes list, or a Google / Microsoft click ID
+     on `last.*` or `last_paid.*`: replace it with the reference's token for
+     that field, copied from the reference rather than typed from memory. The
+     whole Default Value must be the one token — no spaces or other text
+     around it.
+   - Anything else (`dl:`, `const:`, `func:`, a `param:` other than fbclid, a
+     custom expression): leave it, and list it for the user.
+4. **Change only the Default Value.** Do not change the field's **ID**
+   (Elementor) or its admin label or field ID (Gravity Forms): the form's CRM,
+   webhook and email integrations are keyed to them, and changing one quietly
+   stops that field reaching the CRM. Do not delete or reorder fields.
+5. **Tell the user each change as `field label: [mtk:old] → [mtk:new]`**
+   before saving, unless they already told you to go ahead.
+6. **Save** — Elementor: **Update**. Gravity Forms: **Save Form**. If the site
+   runs a page cache (WP Rocket, LiteSpeed, a host cache), clear it, or
+   visitors keep getting the old form.
+7. **Verify with one test submission**: open the page with
+   `?utm_source=google&utm_medium=cpc&utm_campaign=test&gclid=TEST123`, submit,
+   and confirm each changed field arrived filled (the submission in
+   Elementor's **Submissions** or Gravity Forms' **Entries**, or the CRM). A
+   field still showing the literal `[mtk:…]` text means the token has a typo
+   or extra characters around it.
 
 ## Keeping this skill current
 
