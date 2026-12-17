@@ -100,9 +100,11 @@ Estimate how many characters of a line would fit across the full width of the gr
 | Characters across the full width | Roughly, on a 1080px-wide canvas | Verdict |
 |---|---|---|
 | up to about 50 | 45px and up | Comfortable |
-| about 50 to 60 | 40 to 45px | Fine for a short supporting line |
-| about 60 to 75 | 30 to 40px | Small. Flag it unless it is fine print. |
+| about 50 to 65 | 36 to 45px | Fine for a short supporting line |
+| about 65 to 75 | 30 to 36px | Small. Flag it unless it is fine print. |
 | over about 75 | under 30px | Most people will not read it. |
+
+The minimum for supporting text is 36px on a 1080px-wide canvas. On any other canvas, scale it by width: 36px at 1080 wide is 64px at 1920 wide.
 
 The pixel sizes are for a typical sans-serif; a condensed face fits more characters at the same size and is harder to read at it, which is why the test counts characters and not pixels.
 
@@ -111,7 +113,7 @@ The test works on width, so it holds for any aspect ratio. A landscape file (192
 It also works on a contact sheet, where every graphic is shown small. Judge the text against the width of its own graphic, never against how readable it is in the screenshot.
 
 - **Flag when** supporting text lands in the bottom two rows of the table.
-- **Recommend** a size in pixels on the designer's canvas ("bring the supporting line up to at least 40px on the 1080 canvas"), fewer words to make room for it, or moving the text to the caption (A3).
+- **Recommend** a size in pixels on the designer's canvas ("bring the supporting line up to at least 36px on the 1080 canvas"), fewer words to make room for it, or moving the text to the caption (A3).
 
 ### Imagery: the dimmed-screen test
 

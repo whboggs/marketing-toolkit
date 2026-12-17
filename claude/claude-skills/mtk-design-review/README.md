@@ -85,7 +85,7 @@ These are fixed in the files. Edit them if your team works differently.
 - **Color:** judged on the designed parts only, not the photo. About 60% dominant, 30% secondary and 10% accent, estimated by eye and judged by shape, so a 75/20/5 split passes. One accent, pointed at the action.
 - **Image and copy:** the image has to show what the headline talks about, not only the general category.
 - **Spacing:** the gap between groups about twice the gap inside a group.
-- **Text size:** the character test in `references/ad-graphics.md`. More than about 60 characters across the full width of the graphic is small for a phone; more than about 75 is unreadable.
+- **Text size:** the character test in `references/ad-graphics.md`. The minimum for supporting text is 36px on a 1080px-wide canvas, scaled by width on other sizes. That is about 65 characters across the full width of the graphic; more than about 75 is unreadable.
 - **Length:** three to six points and roughly 150 to 350 words, ordered by impact. Checks that pass are not listed unless you ask for a full audit.
 - **Voice:** first person, direct, each change stated as a recommendation with its reason.
 - **Rewrites:** always labeled with the graphic, the element and the action. A quote on its own is never left as feedback.
