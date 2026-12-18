@@ -511,3 +511,243 @@ shift. Those are diagnoses to investigate, not a cull.
 - **To make the system respond to decay, change the standing rule** — a
   uniform rolling window applied to every ad. Adding a second opportunistic
   test on top of the first raises the false-cull rate invisibly.
+
+## Period-Over-Period Comparison
+
+Answers a different question from the cull rules: *did this entity's CPL
+change between two windows?* The cull rules test an entity against a goal.
+This tests it against itself.
+
+Use it for "CPL was $20 last period and $28 this period — is that real?" Do
+**not** use it to decide a cull. A confirmed change says the entity moved, not
+that it is above goal.
+
+### The Test
+
+Same sampling frame as the cull tables: spend is fixed by the calendar and
+conversions are the random variable. If conversions per dollar did not change,
+each conversion lands in window B with probability equal to B's share of
+spend.
+
+```
+n = {Conversions A} + {Conversions B}
+p = {Spend B} ÷ ({Spend A} + {Spend B})
+
+Lower tail = P(K ≤ {Conversions B})        K ~ Binomial(n, p)
+Upper tail = P(K ≥ {Conversions B})
+P-value    = 2 × min(Lower tail, Upper tail)        capped at 1
+```
+
+```
+Changed (95%) if:  {P-value} < 0.05
+```
+
+This is the exact conditional test for two Poisson rates. It uses no normal
+approximation, so it holds at low conversion counts.
+
+In Sheets:
+
+```
+Lower tail = BINOM.DIST({Conversions B}, n, p, TRUE)
+Upper tail = 1 − BINOM.DIST({Conversions B} − 1, n, p, TRUE)
+```
+
+At zero conversions in B the upper tail is 1; skip the second formula, which
+errors on a count of −1.
+
+If the direction was fixed before looking — a decay check, say — the single
+relevant tail is the P-value. Otherwise double it, as above.
+
+### Sizing the Change
+
+The P-value says whether a change is established, not how large it is. Invert
+the same binomial for a range on the CPL ratio:
+
+```
+s_hi = BETA.INV(0.975, {Conversions B} + 1, {Conversions A})
+s_lo = BETA.INV(0.025, {Conversions B}, {Conversions A} + 1)
+
+CPL ratio (B ÷ A) = ((1 − s) ÷ s) × ({Spend B} ÷ {Spend A})
+```
+
+`s_hi` gives the low end of the range and `s_lo` the high end. At zero
+conversions in B, `s_lo` is 0 and the high end is unbounded. At zero in A,
+`s_hi` is 1 and the low end is 0.
+
+If the range includes 1.00 the change is not established — the same verdict
+as the P-value, by construction.
+
+### Worked Example
+
+Window A: $1,400 spend, 70 leads → CPL $20.00.
+Window B: $1,400 spend, 50 leads → CPL $28.00, up 40%.
+
+`n = 120`, `p = 0.50`. Lower tail is 0.041, so the P-value is 0.082 → **not
+established**. CPL ratio range: 0.96× to 2.05×, which includes 1.00.
+
+Same CPLs at three times the volume — 210 leads against 150, on $4,200 each →
+P-value 0.002 → **changed**. Range: 1.13× to 1.74×.
+
+The same 40% swing passes or fails on the conversion count behind it.
+
+### How Much Movement It Takes
+
+At equal spend and 95%, the smallest change this test can confirm:
+
+| Conversions in A | Rise confirmed when B ≤ | CPL change | Drop confirmed when B ≥ | CPL change |
+| --- | --- | --- | --- | --- |
+| 10 | 2 | +400% | 23 | −57% |
+| 20 | 8 | +150% | 36 | −44% |
+| 30 | 15 | +100% | 49 | −39% |
+| 50 | 31 | +61% | 73 | −32% |
+| 100 | 73 | +37% | 131 | −24% |
+| 200 | 161 | +24% | 243 | −18% |
+
+At 30 conversions per window a rise has to be a doubling to register. On a
+low-volume account, lengthen both windows before running the test. A "not
+established" result there says the windows are too thin, not that nothing
+changed.
+
+### The Variation Check
+
+The exact test assumes conversions arrive independently at a steady rate
+inside each window. Accounts often run lumpier than that — strong days and
+dead days — and when they do, the P-value above is too small.
+
+Measure it from the daily rows of both windows before trusting the result:
+
+```
+Expected_d = {Window conversions} × {Spend_d} ÷ {Window spend}
+
+χ²         = Σ ({Conversions_d} − Expected_d)² ÷ Expected_d
+Dispersion = χ² ÷ ({Total days} − 2)
+```
+
+The sum runs over every day in both windows. Each day's expectation uses its
+**own** window's totals, so a real difference between the windows does not
+inflate the figure.
+
+A dispersion near 1.0 means the assumption holds and the exact P-value stands.
+Above the limit below, it does not:
+
+| Days per window | Dispersion limit (5%) |
+| --- | --- |
+| 7 | 1.75 |
+| 14 | 1.50 |
+| 28 | 1.34 |
+| 30 | 1.32 |
+
+For any other length: `CHISQ.DIST.RT(χ², {Total days} − 2) < 0.05`.
+
+The check is a screen, not a guarantee. In simulation it caught a dispersion
+of 2.5 about 9 times in 10 on 14-day windows at 5 conversions a day, 8 in 10
+at one conversion a day, and 7 in 10 on 7-day windows. When the daily rows are
+at hand, the permutation test below is valid whether or not the check
+fires and gives up almost no sensitivity — prefer it, and keep the exact test
+as the quick form.
+
+### When the Variation Check Fails
+
+Use a permutation test on days. It assumes nothing about how conversions
+arrive, only that days are interchangeable when nothing has changed.
+
+The stakes are not small. In simulation with daily variance at 2.5× Poisson
+and no real change, the exact test reported a change about 1 time in 5. The
+permutation test, and the adjustment further down, both held near 1 in 20.
+
+1. List every day in both windows with its spend and conversions.
+2. Compute the observed statistic: `|ln({CPL B} ÷ {CPL A})|`.
+3. Shuffle which days belong to which window, keeping each window's length,
+   and recompute. Repeat at least 10,000 times.
+4. P-value = the share of shuffles whose statistic is at least the observed
+   one. A shuffle that leaves a window with zero conversions counts as at
+   least as extreme.
+
+Where a shuffle is impractical — a Sheet, a Google Ads Script — scale the test
+statistic by the dispersion instead:
+
+```
+z          = ({Conversions B} − n × p) ÷ √(n × p × (1 − p))
+z_adjusted = z ÷ √{Dispersion}
+P-value    = T.DIST.2T(ABS(z_adjusted), {Total days} − 2)
+```
+
+In the worked example, a dispersion of 1.9 across two 14-day windows turns
+`z = −1.83` into `−1.32` and moves the P-value from 0.082 to 0.20.
+
+- **Floor the dispersion at 1.0.** An unusually even stretch does not make
+  the evidence stronger. Never use the adjustment to shrink a P-value.
+- **The adjustment is an approximation.** It should land close to the
+  permutation result at 20 or more conversions per window. Where the two
+  disagree, the permutation test wins.
+- **The CPL ratio range is too narrow as well.** When the check fails, widen
+  it by resampling days within each window, or report it as a floor on the
+  uncertainty.
+
+### Conversion Rate Instead of CPL
+
+To ask whether conversion rate changed, independent of what the auction
+charged, swap the exposure unit from dollars to link clicks:
+
+```
+p = {Link Clicks B} ÷ ({Link Clicks A} + {Link Clicks B})
+```
+
+Everything else is unchanged. Read next to CPC, it locates a CPL change,
+since `CPL = CPC ÷ CVR`: a CVR change on flat CPC points at the landing page,
+offer, or traffic quality; a CPC change on flat CVR points at the auction.
+
+Link clicks only, per the click-threshold guardrails. Above roughly 10% CVR
+this form turns conservative, the same way the click-threshold table does. A
+Fisher exact test on the 2×2 of converted and not converted by window is the
+exact answer there.
+
+### Relation to the Decay Rule
+
+The recent-decay rule in *When the Rules Disagree* (`{Recent clicks} > 3.00 ÷
+{this ad's historical CVR}`) is this test's zero-conversion shortcut. It
+treats the historical rate as known exactly. This test does not, so it asks
+for slightly more evidence: an ad with 30 conversions on 1,200 historical
+clicks (2.5%) trips the shortcut at 120 recent clicks with nothing, and the
+one-tailed form of this test at 127.
+
+Use the shortcut for a drought. Use this test once the recent window has
+conversions in it.
+
+### Guardrails
+
+- **Fix the windows in advance.** Equal length, adjacent, and whole weeks so
+  the weekday mix matches — "last 14 days against the 14 before" as a standing
+  comparison. A window chosen after noticing a good or bad stretch is not a
+  test, for the reasons under *a shorter window is not a second opinion*.
+- **A change does not say which window is the unusual one.** B looking worse
+  than A can mean B slipped or A ran hot. Before calling it a decline, put
+  both against a longer baseline — the 4–8 weeks before A, in whole weeks.
+- **Attribution lag pushes one way.** Window B is always the one still missing
+  conversions, so lag manufactures a "CPL went up" result and hides a real
+  improvement. Hold back the most recent days per the Ad Culling guardrail, or
+  confirm conversions land same-day before trusting B.
+- **Rule out tracking and edits first.** A broken form reads exactly like a
+  CVR drop. Check the change history, and any zero-conversion day on real
+  traffic, before reading the result as performance.
+- **"Not established" is not "no change."** It means the counts cannot tell
+  the two apart. Report the CPL ratio range next to the verdict: 0.96× to
+  2.05× and 0.96× to 1.05× are both "not established" and mean very different
+  things.
+- **Every extra slice is another test.** Re-cutting the windows until one
+  comparison clears 0.05 raises the false-positive rate, per the guardrails in
+  *When the Rules Disagree*. One pre-set comparison is the test. Further
+  slices are description.
+- **A confirmed change opens a diagnosis, not a decision.** It says the entity
+  moved. Whether to cull is still the cull rule's question, asked against the
+  goal.
+
+### Porting Note
+
+The P-value here doubles the smaller tail. That matches the equal-tailed
+convention of the two-sided interval in the Ad Culling guardrails (α/2 in each
+tail) and needs one spreadsheet function. R's `binom.test` and SciPy's
+`binomtest` instead sum every outcome no more likely than the observed one,
+and return a slightly different two-sided value. The verdicts differ only
+close to the threshold. When porting to code, compute the two tails directly
+rather than calling the library's two-sided option.
