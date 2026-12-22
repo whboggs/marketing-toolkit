@@ -23,6 +23,7 @@ When invoked, this skill:
 8. Ends the generation with the landing page link in its own code block, followed by the Meta UTM query in its own code block (the UTM query only when the user specified the ads are for Meta)
 9. Never invents information that isn't in the prompt, the website, the creative, or the transcript
 10. For Meta ads with supplied media, builds the ads in the Meta ad set afterwards (Step 6), with all enhancements, Related Media and Multi-Advertiser Ads off, and publishes only on approval
+11. Uses the MTK Design Review skill as the reference for any graphic it generates (see "Generated Graphics" below)
 
 ## Trigger Phrases
 
@@ -54,6 +55,30 @@ https://github.com/whboggs/marketing-toolkit/blob/main/claude/claude-skills/mtk-
 - Follow the fetched file's intake, analysis and output format for the concepts. It is the current version; do not work from a remembered or locally installed copy when the fetch succeeds.
 - The rules in this skill still apply to anything built from the concepts: the grounding rule, no CTA in the copy, the character limits, and every setting in Step 6 when ads are created.
 - **If the fetch fails** (blocked, not found, empty, or not the concepts framework): say so plainly, do not improvise a concept framework, and offer to continue with the standard 5/5/5 copy set instead.
+
+## Generated Graphics: Use MTK Design Review
+
+Whenever a graphic is generated, whether by you, an image tool or a design tool, use the `mtk-design-review` skill as the reference for it. This covers new graphics, variations, resizes and edits. Skip it when no graphic is being made.
+
+Before generating, fetch both files (raw form first, the page form if the raw fetch is refused):
+
+```
+https://raw.githubusercontent.com/whboggs/marketing-toolkit/main/claude/claude-skills/mtk-design-review/SKILL.md
+https://raw.githubusercontent.com/whboggs/marketing-toolkit/main/claude/claude-skills/mtk-design-review/references/ad-graphics.md
+```
+
+```
+https://github.com/whboggs/marketing-toolkit/blob/main/claude/claude-skills/mtk-design-review/SKILL.md
+https://github.com/whboggs/marketing-toolkit/blob/main/claude/claude-skills/mtk-design-review/references/ad-graphics.md
+```
+
+1. **Before generating:** build the checks into the prompt or layout. If a person is in the graphic, state their eye line and body direction, following the core check "People look and face the right way".
+2. **After generating:** look at the result and run the core checks and the ad checks on it. Fix what they flag before showing it. If a problem will not come out after a couple of tries, show the graphic and name the problem.
+3. **Report briefly:** do not paste a full review unless the user asks for one.
+
+The grounding rule in Step 3 covers any text in a generated graphic. The no-CTA rule in Step 4 applies to the ad copy, not to the graphic; for a button inside a graphic, follow ad check A2. Creative the user supplied is theirs: do not review or change it unless they ask.
+
+**If the fetch fails:** use the installed `mtk-design-review` skill if there is one. If there is not, say plainly that the graphics were not checked against it.
 
 ## Step 1: Get the Website and Any Creative
 

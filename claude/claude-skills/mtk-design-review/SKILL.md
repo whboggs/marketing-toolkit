@@ -40,7 +40,7 @@ These are working notes, not output.
 - Read every word: headline, small print, chips, button labels, and who any quote is attributed to. If something is too small to read and you can run code, crop and enlarge that part of the image before deciding what it says. Keep this quick: enlarge only what you cannot read, not the whole sheet.
 - List the elements and count them.
 - Note the colors in the designed parts, not the photo: which one covers the most area, which comes second, and each place an accent color appears.
-- Note the image: its subject, where the subject sits in the frame, any bright spots, where text overlaps it, and whether it shows what the headline talks about.
+- Note the image: its subject, where the subject sits in the frame, any bright spots, where text overlaps it, and whether it shows what the headline talks about. If there are people, note where their eyes point and which way their bodies face, relative to the text and the call to action.
 
 ### Step 3: First-glance test
 
@@ -245,6 +245,19 @@ Test: cover the text and say in a few words what the image shows. Then read the 
 - **Leave it when** the image shows the product in use or the result the copy promises, even if it is not literal. A mood image is fine when the image and the headline together still say one thing.
 - **Recommend** in three beats: what the image shows, what the copy names, and the picture that would close the gap. "A living room at night shows nothing the copy names. A technician at the furnace, or the van in the driveway, would carry 'same-day repair.'" If a tighter crop of the current image would do the job, say so, because it is the cheaper fix. If the image is the stronger half, change the headline to match it. Name the kind of picture, not a specific photo you cannot know the client has. For ads, the replacement still has to be one image per concept across sizes (ad check A4).
 
+### 15. People look and face the right way
+
+Viewers follow a person's eyes and body. Someone looking at the camera holds the viewer's attention, and someone looking at the text or the button passes it along. Someone looking or turned out of the frame sends it off the ad.
+
+When a person is in the design, both of these should hold:
+
+- **Eyes:** looking at the camera (the viewer), or toward the text or call to action. Nowhere else.
+- **Body:** facing toward the text. Judge it by the chest and shoulders, separately from the eyes. Eyes on the camera do not make up for a body turned away from the text.
+
+- **Flag when** the eyes point at anything other than the camera, the text or the call to action; the body is turned away from the text, or toward the near edge of the frame; it works in one size and breaks in another because the text moved to the person's other side.
+- **Leave it when** the text implies leaving or escape ("Get out of the 9-to-5", "Leave the city behind"), so facing away acts out the message. This is the only exception. A candid or lifestyle photo is not one.
+- **Recommend** the cheapest change that fixes it: move the text to the side the person already faces; mirror the photo, after checking for lettering, logos, plates or anything else that would read backwards; or swap or regenerate the image, stating the eye line and body direction ("shoulders turned toward the headline on the left, eyes on the camera"). If only the eyes or only the body is wrong, say which.
+
 ## Other media
 
 | Medium | Also read | What is covered |
@@ -271,7 +284,7 @@ How to fill it in:
 
 - **Give the feedback itself, ready to forward.** No preamble about how the review was done and no recap of the checks. The user should be able to paste it to the designer as it stands.
 - **Open with what works.** Name the concept, the format or a line that should survive the revisions, so the designer knows what not to change. Keep it true. If nothing stands out, skip the opener; do not invent praise.
-- **Order by impact on what a one-second viewer takes away.** First, key content that will not be seen: covered by the app, cropped out, or too dark to make out. Second, the message: the big text does not say what is being sold, the strongest line is buried, a line can be misread, or the image shows something other than what the words say. Third, where the eye is drawn: color balance and the accent, emphasis, hierarchy, the action. Then consistency across the set. Supporting text, spacing, element count and the logo come last.
+- **Order by impact on what a one-second viewer takes away.** First, key content that will not be seen: covered by the app, cropped out, or too dark to make out. Second, the message: the big text does not say what is being sold, the strongest line is buried, a line can be misread, or the image shows something other than what the words say. Third, where the eye is drawn: color balance and the accent, emphasis, hierarchy, which way people look and face, the action. Then consistency across the set. Supporting text, spacing, element count and the logo come last.
 - **Keep it to what matters.** Three to six points is typical. Past that, the important ones get lost, so combine related points and drop the nitpicks. If nothing needs changing, say so in a sentence. Do not invent problems to fill the list.
 - **Keep each point short.** Two to four sentences: what you see, why it matters, the change. A whole review usually runs 150 to 350 words. A point that needs more is either two points or is carrying detail the designer does not need. Go longer only when the user asks for depth.
 - **One point per issue, not per graphic.** When the same issue shows up on several graphics, say it once and list which ones.

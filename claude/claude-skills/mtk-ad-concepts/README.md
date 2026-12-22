@@ -15,11 +15,12 @@ A Claude skill that generates 4–6 strategically distinct Facebook/Meta ad conc
    - 5 headlines
    - 5 descriptions
 5. Flags missing inputs instead of guessing, and skips any angle that needs data you did not provide.
+6. If graphics are generated from the concepts, fetches the MTK Design Review skill, [`../mtk-design-review/SKILL.md`](../mtk-design-review/SKILL.md), builds to its checks and runs them on the result.
 
 ## Requirements
 
 - Claude with skills enabled.
-- Product information for the client. No connectors are needed; this skill only writes concepts and does not build ads.
+- Product information for the client. No connectors are needed; this skill writes concepts and does not build ads. Generating graphics from them needs an image or design tool.
 
 ## Install
 

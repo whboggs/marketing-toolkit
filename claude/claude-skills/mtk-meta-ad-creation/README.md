@@ -11,6 +11,8 @@ A Claude skill that writes Facebook/Meta ad copy from a client's website and sup
 
 For concept, angle or creative-brief requests it first fetches the MTK ad concepts framework from this repo: [`../mtk-ad-concepts/SKILL.md`](../mtk-ad-concepts/SKILL.md). If that fetch fails it says so and offers the standard copy set instead.
 
+For any graphic it generates, it fetches the MTK Design Review skill from this repo, [`../mtk-design-review/SKILL.md`](../mtk-design-review/SKILL.md), builds to its checks and runs them on the result. Creative you supply is not reviewed unless you ask.
+
 ## Requirements
 
 - Claude with skills enabled.

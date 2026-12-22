@@ -7,7 +7,7 @@ A Claude skill that reviews ad graphics and other marketing designs and writes f
 1. Works out what it is looking at: the medium, where it will run, and which graphics are sizes of the same concept.
 2. Reads every word and takes inventory of the elements, colors and imagery.
 3. Runs a first-glance test: what you see first, what seems to be for sale, and what you are supposed to do.
-4. Runs 14 core checks on any design, plus 6 ad checks on ad graphics.
+4. Runs 15 core checks on any design, plus 6 ad checks on ad graphics.
 5. Writes three to six points in order of impact. Each one says what it sees, why it matters and what to change. Where the wording is the fix, it writes the new wording and says what it replaces.
 
 The feedback is written to be forwarded to the designer as it stands.
@@ -42,7 +42,7 @@ Tell it, or expect it to assume:
 
 | File | Holds |
 |---|---|
-| `SKILL.md` | The workflow, the 14 core checks and the output format |
+| `SKILL.md` | The workflow, the 15 core checks and the output format |
 | `references/ad-graphics.md` | The 6 ad checks, Meta safe zones and the phone-feed text test |
 | `references/examples.md` | Two worked reviews with invented brands, for voice and structure |
 
@@ -64,6 +64,7 @@ Tell it, or expect it to assume:
 12. Text over imagery
 13. Flaws in the imagery
 14. The image backs up the words
+15. People look and face the right way
 
 **Ad graphics only**
 
@@ -84,6 +85,7 @@ These are fixed in the files. Edit them if your team works differently.
 - **Cropping:** key content inside the centered square, and inside the centered 4:5 on a 9:16.
 - **Color:** judged on the designed parts only, not the photo. About 60% dominant, 30% secondary and 10% accent, estimated by eye and judged by shape, so a 75/20/5 split passes. One accent, pointed at the action.
 - **Image and copy:** the image has to show what the headline talks about, not only the general category.
+- **People:** eyes on the camera, the text or the call to action, and body facing the text. The only exception is text that implies leaving or escape.
 - **Spacing:** the gap between groups about twice the gap inside a group.
 - **Text size:** the character test in `references/ad-graphics.md`. The minimum for supporting text is 36px on a 1080px-wide canvas, scaled by width on other sizes. That is about 65 characters across the full width of the graphic; more than about 75 is unreadable.
 - **Length:** three to six points and roughly 150 to 350 words, ordered by impact. Checks that pass are not listed unless you ask for a full audit.
@@ -101,6 +103,10 @@ The color split, the spacing ratio and the character thresholds are rules of thu
 - **Ad policy is not checked:** personal attributes, claims and special ad categories have no handling.
 - **Safe-zone figures go stale** when Meta changes the Stories or Reels interface. Re-check them against the Ads Guide.
 - **Lightly tested.** It has been checked against two ad sets so far. Expect to tune the thresholds and the wording as you use it.
+
+## Used by the Meta ad skills
+
+[`../mtk-meta-ad-creation/`](../mtk-meta-ad-creation/) and [`../mtk-ad-concepts/`](../mtk-ad-concepts/) fetch this folder's `SKILL.md` and `references/ad-graphics.md` from the `main` branch as reference material for any graphic they generate. If either file is moved or renamed, update the fetch URLs in both skills.
 
 ## Adding to it
 
