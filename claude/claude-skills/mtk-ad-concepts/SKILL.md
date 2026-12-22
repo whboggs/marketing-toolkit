@@ -16,6 +16,7 @@ When invoked, this skill:
 3. Runs a brief pre-write analysis to lock in strategy
 4. Produces 4–6 distinct ad concepts, each with full creative coverage (overlay text, imagery, primary text, headlines, descriptions)
 5. Flags any missing inputs explicitly rather than guessing
+6. Uses the MTK Design Review skill as the reference for any graphic that gets generated (see "Generated Graphics" below)
  
 ## Trigger Phrases
  
@@ -167,7 +168,7 @@ Short, punchy, no long sentences. These are designed to be readable at a glance 
  
 ### 2. Imagery Concepts (5 ideas)
  
-Each idea should specify subject, setting, and emotion. Include metaphorical options where they fit.
+Each idea should specify subject, setting, and emotion. Include metaphorical options where they fit. If a person is in the image, the subject also says where they look (the camera, the text or the CTA) and that their body faces the text. The only exception is overlay text that implies leaving or escape.
  
 1. **Subject:** [...] **Setting:** [...] **Emotion:** [...]
 2. **Subject:** [...] **Setting:** [...] **Emotion:** [...]
@@ -213,6 +214,30 @@ Each idea should specify subject, setting, and emotion. Include metaphorical opt
  
 After all concepts, add a brief closing note flagging any missing inputs that limited the work, and offering to extend (e.g., "If you can share testimonials, I can add a Social Proof concept too").
  
+## Generated Graphics: Use MTK Design Review
+
+Whenever a graphic is generated, whether by you, an image tool or a design tool, use the `mtk-design-review` skill as the reference for it. This covers new graphics, variations, resizes and edits. Skip it when no graphic is being made.
+
+Before generating, fetch both files (raw form first, the page form if the raw fetch is refused):
+
+```
+https://raw.githubusercontent.com/whboggs/marketing-toolkit/main/claude/claude-skills/mtk-design-review/SKILL.md
+https://raw.githubusercontent.com/whboggs/marketing-toolkit/main/claude/claude-skills/mtk-design-review/references/ad-graphics.md
+```
+
+```
+https://github.com/whboggs/marketing-toolkit/blob/main/claude/claude-skills/mtk-design-review/SKILL.md
+https://github.com/whboggs/marketing-toolkit/blob/main/claude/claude-skills/mtk-design-review/references/ad-graphics.md
+```
+
+1. **Before generating:** build the checks into the prompt or layout. If a person is in the graphic, state their eye line and body direction, following the core check "People look and face the right way".
+2. **After generating:** look at the result and run the core checks and the ad checks on it. Fix what they flag before showing it. If a problem will not come out after a couple of tries, show the graphic and name the problem.
+3. **Report briefly:** do not paste a full review unless the user asks for one.
+
+The guardrails below cover any text in a generated graphic: nothing invented.
+
+**If the fetch fails:** use the installed `mtk-design-review` skill if there is one. If there is not, say plainly that the graphics were not checked against it.
+
 ## Primary Text Formatting Rules (Non-Negotiable)
  
 This is where most AI-written Meta ads die. Follow these strictly:
