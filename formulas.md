@@ -189,7 +189,7 @@ The zero-conversion rule is necessarily fixed-window regardless — there is no 
 **Alternatives considered and rejected:**
 
 - **Wald normal approximation** (`Multiplier = 1 + z/√k`). Rejected. Returns 0 at k=0, so it culls zero-conversion ads at any spend, and it undercovers badly at low `k` — precisely where the decision is hardest. Do not use, even though the closed form is tempting for scripting.
-- **Jeffreys / gamma credible interval** (`2k+1`). Rejected on cost-benefit, not correctness. It has the best average coverage of the three, but differs from `2k+2` by less than 0.05 at k≥10, and being a credible rather than confidence interval it carries an interpretation burden every time the number has to be explained.
+- **Jeffreys / gamma credible interval** (`2k+1`). Rejected on cost-benefit, not correctness. It has the best average coverage of the three, but differs from `2k+2` by less than 0.05 at k≥10, and being a credible rather than confidence interval it carries an interpretation burden every time the number has to be explained. It *is* the convention for reporting a probability rather than making a cut — see *Odds of Hitting Goal*.
 
 **Porting note:** the Gamma(k, 1/k) relative-CPL formulation used in the CPL Reliability Suite and cull-rule generator is the `2k` convention. Any tooling built on that formulation predates this decision and will produce different multipliers than the tables above.
 
@@ -751,3 +751,162 @@ tail) and needs one spreadsheet function. R's `binom.test` and SciPy's
 and return a slightly different two-sided value. The verdicts differ only
 close to the threshold. When porting to code, compute the two tails directly
 rather than calling the library's two-sided option.
+
+## Odds of Hitting Goal
+
+Answers a different question from the cull rule: *what are the odds this
+entity's true CPA is at or below goal?* The cull rule returns a verdict. This
+returns a probability to report — "this account has about a 30% chance of
+being at goal."
+
+Use it to describe where an entity stands. Do **not** use it to decide a cull;
+that stays with the Ad Culling rule.
+
+### The Formula
+
+Same sampling frame as the cull tables: spend is fixed and conversions are the
+random variable. With the Jeffreys prior, the expected conversions for the
+spend observed follow a Gamma distribution with shape `k + 0.5`.
+
+```
+Odds of hitting goal = 1 − GammaCDF({Spend} ÷ {Goal CPA}; shape = {Conversions} + 0.5)
+```
+
+In Sheets:
+
+```
+=1-GAMMA.DIST({Spend}/{Goal CPA}, {Conversions}+0.5, 1, TRUE)
+```
+
+It works at zero conversions, where CPA is undefined.
+
+### Worked Example
+
+Goal CPA = $1,000, account has spent $1,818.90 with 1 conversion → actual CPA
+$1,818.90.
+
+`=1-GAMMA.DIST(1818.90/1000, 1.5, 1, TRUE)` → **30%**.
+
+Goal CPA = $80, ad has spent $520 with 5 conversions → actual CPA $104 →
+**29%**. Same ad at 5 conversions on $900 spend → actual CPA $180 → **2%**.
+
+### Odds Chart
+
+Odds the true CPA is at or below goal, by conversion count and how far the
+actual CPA sits from goal:
+
+| Conversions | CPA 0.75× goal | CPA at goal | CPA 1.25× goal | CPA 1.5× goal | CPA 2× goal | CPA 3× goal |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | 68% | 57% | 48% | 39% | 26% | 11% |
+| 2 | 70% | 55% | 42% | 31% | 16% | 3% |
+| 5 | 76% | 53% | 33% | 18% | 5% | <1% |
+| 10 | 82% | 52% | 25% | 9% | <1% | <1% |
+| 15 | 87% | 52% | 20% | 5% | <1% | <1% |
+| 20 | 90% | 51% | 16% | 3% | <1% | <1% |
+| 30 | 94% | 51% | 11% | <1% | <1% | <1% |
+| 50 | 98% | 51% | 5% | <1% | <1% | <1% |
+
+At zero conversions there is no CPA, so read by spend instead:
+
+| Spend with 0 conversions | 0.5× goal | 1× goal | 1.5× goal | 2× goal | 3× goal |
+| --- | --- | --- | --- | --- | --- |
+| Odds of hitting goal | 32% | 16% | 8% | 5% | 1% |
+
+The chart depends only on the ratio to goal, so it holds for any goal CPA.
+
+### True CPA Floor and Ceiling
+
+Companion to the odds: the lowest and highest the true CPA is likely to be.
+These use the Garwood bounds, the same statistics as the cull tables.
+
+```
+Floor   = {Spend} ÷ λ_upper        λ_upper = ½ · χ²(0.95, 2k+2)
+Ceiling = {Spend} ÷ λ_lower        λ_lower = ½ · χ²(0.05, 2k)
+```
+
+- **Floor:** 95% chance the true CPA is at least this much.
+- **Ceiling:** 95% chance the true CPA is at most this much.
+
+In Sheets:
+
+```
+Floor   = {Spend} / (CHISQ.INV(0.95, 2*{Conversions}+2) / 2)
+Ceiling = {Spend} / (CHISQ.INV(0.05, 2*{Conversions}) / 2)
+```
+
+| Conversions | Floor: Spend ÷ | Ceiling: Spend ÷ |
+| --- | --- | --- |
+| 0 † | 3.00 | — |
+| 1 | 4.74 | 0.051 |
+| 2 | 6.30 | 0.355 |
+| 5 | 10.51 | 1.970 |
+| 10 | 16.96 | 5.425 |
+| 15 | 23.10 | 9.246 |
+| 20 | 29.06 | 13.25 |
+| 30 | 40.69 | 21.59 |
+| 50 | 63.29 | 38.96 |
+| 75 | 90.89 | 61.35 |
+| 100 | 118.08 | 84.14 |
+| 125 | 145.01 | 107.20 |
+| 150 | 171.76 | 130.44 |
+
+† No ceiling at zero conversions — the true CPA has no upper limit until a
+conversion lands.
+
+Example: $520 spend with 5 conversions → floor `$520 ÷ 10.51 = $49`, ceiling
+`$520 ÷ 1.970 = $264`.
+
+`λ_upper` is the Spend Threshold behind the 95% cull table, so the cull rule
+is the floor crossing goal: `Cull if {Floor} > {Goal CPA}`. The mirror
+holds for the ceiling: once `{Ceiling} ≤ {Goal CPA}`, the entity is
+confirmed at goal at 95%.
+
+Each bound is 95% on its own, so the pair is a 90% range. For a 95% range,
+use 0.975 and 0.025 — the two-sided interval in the Ad Culling guardrails.
+
+### Why Jeffreys Here and Garwood for Culling
+
+The two answer different kinds of question.
+
+- **The cull rule is a decision with a guaranteed error rate.** Garwood's
+  `2k+2` bound is deliberately cautious: no more than 5% of entities truly at
+  goal are culled by chance. That is the right property for a cut rule.
+- **The odds are a probability to report.** Read as a probability, the
+  Garwood bound is the optimistic end of the range: it gives 46% for the
+  $1,818.90 example, where Jeffreys gives 30% and the `2k` convention gives
+  16%. Jeffreys sits between the two and is the standard neutral choice when
+  nothing is assumed in advance.
+
+Because Garwood is the more cautious of the two, the odds fall below 5%
+*before* the 95% cull line is reached: an entity sitting exactly on its cull
+line shows odds of roughly 1–5%, depending on conversion count. Keep one cut
+line. Quote the odds, cull on the cull rule.
+
+### Guardrails
+
+- **The odds describe true performance, not where the reported CPA finishes.**
+  Whether a period ends at goal also depends on the budget left to spend. An
+  account at 1.8× goal with little budget remaining can be truly at goal and
+  still finish above it.
+- **Low counts give soft odds.** Below about 5 conversions, the convention
+  moves the answer by tens of points and one more conversion moves it as
+  much. Report a range in words — "about one in three" — not a precise
+  figure.
+- **The ceiling is close to useless below about 5 conversions.** At 1
+  conversion it is 19.5× the actual CPA.
+- **Attribution lag and tracking come first.** A missed or late conversion
+  reads exactly like poor performance. Apply the Ad Culling guardrails before
+  quoting odds on recent spend.
+- **Poisson assumes a steady conversion rate.** Real delivery is lumpier, so
+  the true uncertainty is somewhat wider than these numbers show.
+- **An informed prior beats Jeffreys when history exists.** At low counts the
+  prior drives most of the answer. Where the entity or comparable entities
+  have a CPA track record, that history is better evidence than a neutral
+  prior. Jeffreys is the default when it is not available.
+
+### Porting Note
+
+`goalHitProbability()` in the app (`lib/bayesian.js`) uses shape `k`, the `2k`
+convention, and returns nothing at zero conversions. It predates this section
+and reports lower odds than the formula above. The Goal Odds Calculator
+(`lib/goal-odds.js`) implements this section.
