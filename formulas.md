@@ -906,7 +906,8 @@ line. Quote the odds, cull on the cull rule.
 
 ### Porting Note
 
-`goalHitProbability()` in the app (`lib/bayesian.js`) uses shape `k`, the `2k`
-convention, and returns nothing at zero conversions. It predates this section
-and reports lower odds than the formula above. The Goal Odds Calculator
-(`lib/goal-odds.js`) implements this section.
+The app implements both conventions in `lib/goal-odds.js`: `goalOdds()` is the
+Jeffreys formula above, and `pastCullLine()` is the Garwood cull rule. The Goal
+Odds Calculator and Segment Analysis share them. Segment Analysis shows the
+Jeffreys odds and takes its Kill verdict from the cull rule, at the confidence
+level selected in the app, including at zero conversions.
