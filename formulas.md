@@ -934,6 +934,8 @@ and a probability is safe as a secondary detail. It is never the headline.
 
 ### Porting Note
 
-The app's `lib/goal-odds.js` holds the bounds this section uses:
-`trueCpaBounds()` for the floor and ceiling and `pastCullLine()` for the miss
-verdict. `goalOdds()` in the same file is the removed Jeffreys probability.
+The app's `lib/goal-verdict.js` implements this section: `goalVerdict()` returns
+the verdict, floor, ceiling and both checkpoints, using `trueCpaBounds()` for
+the range and `pastCullLine()` for the miss verdict. Segment Analysis reads all
+of its goal output from it, at 90% confidence by default. The Jeffreys
+probability and the Goal Odds Calculator have been removed from the app.
